@@ -6,7 +6,7 @@ function HomePage() {
       <div className={styles.card}>
         <div className={styles.brand}>
           <img
-            src="images/Screenshot 2026-07-04 231732.png"
+            src="images/logo1.png"
             alt="CodeForge logo"
             className={styles.logo}
           />
