@@ -1,23 +1,27 @@
-import styles from "./editor.module.css";
+import { useState } from "react";
+import CodeMirror from "@uiw/react-codemirror";
+import { cpp } from "@codemirror/lang-cpp";
+import { dracula } from "@uiw/codemirror-theme-dracula";
+import { closeBrackets } from "@codemirror/autocomplete";
 
-function EditPage() {
+function Editor() {
+  const [code, setCode] = useState("");
+
   return (
-    <div className={styles.page}>
-      <div className={styles.box}>
-        <div className={styles.left_side}>
-          <div className={styles.head1}>
-            <img
-              src="/images/logo1.png"
-              alt="CodeForge logo"
-              className={styles.logo1}
-            />
-
-            <h1 className={styles.title1}>CodeForge</h1>
-          </div>
-        </div>
-        <div className={styles.right_side}>editor</div>
-      </div>
-    </div>
+    <CodeMirror
+      value={code}
+      height="100%"
+      theme={dracula}
+      extensions={[cpp(), closeBrackets()]}
+      onChange={(value) => setCode(value)}
+      basicSetup={{
+        lineNumbers: true,
+        autocompletion: true,
+        closeBrackets: true,
+        bracketMatching: true,
+      }}
+      style={{ height: "100%", fontSize: "16px" }}
+    />
   );
 }
-export default EditPage;
+export default Editor;
