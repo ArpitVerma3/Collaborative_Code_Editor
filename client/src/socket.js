@@ -1,11 +1,11 @@
-import {io} from "socket.io-client";
+import { io } from "socket.io-client";
 
-export const initSocket = async ()=>{
-    const option = {
-        'force new connection' : true,
-        'reconnectionAttempt' : 'infinity',
-        timeout : 10000,
-        transport : ["websocket"],
-    };
-    return io(process.env.REACT_APP_BACKEND_URL, option);
+export const initSocket = async () => {
+  const options = {
+    forceNew: true,
+    reconnectionAttempts: 5,
+    timeout: 10000,
+    transports: ["websocket"],
+  };
+  return io(import.meta.env.VITE_BACKEND_URL, options);
 };

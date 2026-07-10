@@ -7,34 +7,55 @@ import {useLocation, useParams, useNavigate, Navigate} from "react-router-dom"
 import toast from "react-hot-toast";
 
 function EditPage() {
-  const loaction = useLocation();
+  const location = useLocation();
   const socketRef = useRef(null);
   const {roomId} = useParams();
   const navigate = useNavigate();
+  const [clients, setClient] = useState([]);
 
   useEffect(()=>{
+    if(!location.state) return;
     const init = async ()=>{
+      const handleError = (e) =>{
+        console.log('socket error = ', e);
+        toast.error("Socket Connection Failed");
+        navigate("/");
+      }
       socketRef.current = await initSocket();
       socketRef.current.on('connect_error', (err)=>handleError(err));
       socketRef.current.on('connect_failed', (err)=>handleError(err));
 
-      const handleError = (e) =>{
-        console.log('socket error = ', e);
-        toast.error("Socket Connection Failed");
-        navigate();
-      }
       socketRef.current.emit('join', {
         roomId,
-        username: loaction.state?.username,
+        username: location.state?.username,
+      });
+      socketRef.current.on("joined", ({clients, username, socketId})=>{
+        if(username !== location.state?.username){
+          toast.success(`${username} Joined`);
+        }
+        setClient(clients);
+      });
+      //disconnected
+      socketRef.current.on("disconnected", ({socketId, username})=>{
+        toast.success(`${username} Leaves`);
+        setClient((prev)=>{
+          return prev.filter(
+            (client)=>client.socketId != client.socketId
+          )
+        })
       })
     }
     init();
-  })
-  const [clients, setClient] = useState([
-    { socketId: 1, username: "Arpit" },
-    { socketId: 2, username: "Alice" },
-    { socketId: 3, username: "Bob" },
-  ]);
+
+    return ()=>{
+      if(socketRef.current){
+        socketRef.current.off('connect_error');
+        socketRef.current.off('connect_failed');
+        socketRef.current.disconnect();
+      }
+    }
+  }, [roomId, location.state, navigate])
+
   if(!location.state){
     return <Navigate to = "/"/>
   }
