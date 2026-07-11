@@ -36,12 +36,19 @@ io.on("connection", (socket) => {
       });
     });
   });
+  socket.on('code-change', ({roomId, code})=>{
+    socket.in(roomId).emit("code-change", { code });
+  });
+
+  // socket.on("code-change", ({socketId, code})=>{
+  //   io.to(socketId).emit("sync-code", {code});
+  // });
   socket.on("disconnecting", () => {
     const rooms = [...socket.rooms];
     rooms.forEach((roomId) => {
       socket.in(roomId).emit("disconnected", {
         socketId: socket.id,
-        username: userMap[socketId],
+        username: userMap[socket.id],
       });
     });
     delete userMap[socket.id];
