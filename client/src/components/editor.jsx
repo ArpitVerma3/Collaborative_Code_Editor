@@ -1,11 +1,42 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { cpp } from "@codemirror/lang-cpp";
 import { dracula } from "@uiw/codemirror-theme-dracula";
 import { closeBrackets } from "@codemirror/autocomplete";
 
-function Editor() {
+function Editor({ socketRef, roomId, socketReady }) {
   const [code, setCode] = useState("");
+  const skipEmitRef = useRef(false);
+
+  // listen for code changes coming from other clients
+  useEffect(() => {
+    const socket = socketRef.current;
+    if (!socket) return;
+
+    const handleRemoteChange = ({ code }) => {
+      if (code !== null && code !== undefined) {
+        skipEmitRef.current = true;
+        setCode(code);
+      }
+    };
+
+    socket.on("code-change", handleRemoteChange);
+    return () => {
+      socket.off("code-change", handleRemoteChange);
+    };
+  }, [socketRef, socketReady]);
+
+  const handleChange = (value) => {
+    setCode(value);
+    if (skipEmitRef.current) {
+      skipEmitRef.current = false;
+      return;
+    }
+    socketRef.current?.emit("code-change", {
+      roomId,
+      code: value,
+    });
+  };
 
   return (
     <CodeMirror
@@ -13,7 +44,7 @@ function Editor() {
       height="100%"
       theme={dracula}
       extensions={[cpp(), closeBrackets()]}
-      onChange={(value) => setCode(value)}
+      onChange={handleChange}
       basicSetup={{
         lineNumbers: true,
         autocompletion: true,
@@ -24,4 +55,5 @@ function Editor() {
     />
   );
 }
+
 export default Editor;

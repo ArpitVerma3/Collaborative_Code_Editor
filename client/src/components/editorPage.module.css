@@ -41,9 +41,10 @@
 }
 
 .userBox{
-    height: 660px;
+    flex: 1;
     width: 100%;
     padding: 20px;
+    overflow-y: auto;
 }
 .head1 {
     display: flex;
@@ -73,25 +74,36 @@
 }
 .copy, .leave {
     width: 100%;
-    padding: 6px 7px;
+    padding: 10px 12px;
     border: none;
     border-radius: 10px;
-    background: green;
+    background: #16a34a;
     color: white;
     font-weight: 600;
+    font-size: 0.95rem;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .copy:hover, .leave:hover {
     transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
+
+.copy:active, .leave:active {
+    transform: translateY(0);
+}
+
 .leave{
-    background-color: red;
+    background: #dc2626;
 }
 .btns{
     display: flex;
     margin-top: auto;
-    gap: 20px;
+    gap: 14px;
+    padding: 20px;
+    width: 100%;
 }
 .rows{
     display: flex;
