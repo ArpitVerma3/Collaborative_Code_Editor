@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-function HomePage() {
+function HomePage({ user, onLogout, onAuth }) {
   const [roomId, setRoomId] = useState("");
   const [username, setUsername] = useState("");
   const Navigate = useNavigate();
@@ -27,6 +27,7 @@ function HomePage() {
   };
   return (
     <div className={styles.page}>
+      <nav className={styles.nav}><div className={styles.navBrand}>CodeForge</div>{user ? <div className={styles.accountBar}><span>{user.email}</span><button type="button" onClick={onLogout}>Sign out</button></div> : <div className={styles.authActions}><button type="button" onClick={() => onAuth("login")}>Log in</button><button type="button" className={styles.signUp} onClick={() => onAuth("register")}>Sign up</button></div>}</nav>
       <div className={styles.card}>
         <div className={styles.brand}>
           <img

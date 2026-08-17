@@ -7,6 +7,7 @@
     background: linear-gradient(135deg, #020617 0%, #111827 45%, #1f2937 100%);
     font-family: Arial, sans-serif;
 }
+.nav { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 32px; color: white; }.navBrand { font-size: 1.2rem; font-weight: 800; letter-spacing: .05em; }.authActions { display: flex; align-items: center; gap: 10px; }.authActions button { border: 1px solid #ffffff66; border-radius: 8px; padding: 9px 15px; background: transparent; color: white; font-weight: 700; cursor: pointer; }.authActions .signUp { border-color: #38bdf8; background: #38bdf8; color: #082f49; }
 
 .card {
     width: min(100%, 420px);
@@ -95,3 +96,4 @@
     font-weight: 600;
     cursor: pointer;
 }
+.accountBar { display: flex; justify-content: space-between; align-items: center; color: #64748b; font-size: .78rem; gap: 12px; }.accountBar span { overflow: hidden; text-overflow: ellipsis; }.accountBar button { border: 0; background: transparent; color: #dc2626; font-weight: 700; cursor: pointer; }

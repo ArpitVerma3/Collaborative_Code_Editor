@@ -1,0 +1,114 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at 15% 15%, #155e75 0, transparent 30%),
+    radial-gradient(circle at 85% 85%, #164e63 0, transparent 28%),
+    #07111f;
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+}
+.formCard {
+  width: min(100%, 410px);
+  padding: 36px;
+  background: rgba(248, 250, 252, 0.98);
+  color: #0f172a;
+  border: 1px solid #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 28px 80px #02061799;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  box-shadow: 0 5px 14px #0f766e33;
+}
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 28px;
+}
+.tabs button {
+  border: 0;
+  background: none;
+  padding: 0 0 13px;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.tabs button:hover { color: #0f766e; }
+.tabs .active {
+  color: #0f766e;
+  border-bottom: 3px solid #0f766e;
+}
+form {
+  display: grid;
+  gap: 20px;
+}
+label {
+  display: grid;
+  gap: 8px;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: 1.05rem "Segoe UI", Inter, system-ui, sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input::placeholder { color: #94a3b8; }
+input:hover { border-color: #94a3b8; }
+input:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px #99f6e455;
+}
+.submit {
+  margin-top: 4px;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f766e;
+  color: white;
+  font: 700 1rem "Segoe UI", Inter, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 7px 16px #0f766e33;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.submit:hover:not(:disabled) {
+  background: #115e59;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px #0f766e44;
+}
+.submit:active:not(:disabled) { transform: translateY(0); }
+.submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 480px) {
+  .formCard { padding: 28px 22px; }
+}

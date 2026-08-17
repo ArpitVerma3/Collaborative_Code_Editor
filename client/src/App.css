@@ -1,0 +1,1 @@
+.authOverlay { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: #020617cc; }.authOverlay > .page { min-height: 100%; }.authClose { position: fixed; z-index: 11; top: 20px; right: 24px; width: 40px; height: 40px; border: 1px solid #ffffff66; border-radius: 50%; background: #0f172acc; color: white; font-size: 1.7rem; line-height: 1; cursor: pointer; }

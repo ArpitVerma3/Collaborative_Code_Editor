@@ -20,9 +20,13 @@ function Editor({ socketRef, roomId, socketReady }) {
       }
     };
 
+    const handleSavedCode = ({ code }) => setCode(code || "");
+
     socket.on("code-change", handleRemoteChange);
+    socket.on("code-state", handleSavedCode);
     return () => {
       socket.off("code-change", handleRemoteChange);
+      socket.off("code-state", handleSavedCode);
     };
   }, [socketRef, socketReady]);
 
